@@ -3,7 +3,7 @@ import pandas as pd
 import os
 
 
-def make_train_data(filepath: str="train_data/train_data.csv", amount: int=30) -> None:
+def make_train_data(filepath: str="train_data/train_data.csv", amount: int=30, rd_noise = 1) -> None:
     if amount < 10:
         raise ValueError("Amont請大於10\n")
     
@@ -17,11 +17,9 @@ def make_train_data(filepath: str="train_data/train_data.csv", amount: int=30) -
                 continue
 
             ans = x**3 + 3*x - 2*y**2 + y - 3
-            rd = random.randint(1,2)
-            if rd==1 :
-                ans+=1
-            else :
-                ans-=1
+
+            noise = random.randint(-rd_noise,rd_noise)
+            ans += noise
 
             data.append([x,y,ans])
 
