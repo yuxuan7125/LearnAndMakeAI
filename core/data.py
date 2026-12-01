@@ -28,7 +28,7 @@ def load_train_result(filepath: str = "train_result/model_weights.npz", *, force
     with np.load(filepath) as data:
         return data["parms"], int(data["num_inputs"].item()), list(data["degree"])
 
-def save_result_to_md(filepath: str, num: int, times: int, train_loss: float, text_loss: float) -> None:
+def save_result_to_md(filepath: str, num: int, times: int, train_loss: float, test_loss: float) -> None:
     folder = os.path.dirname(filepath)
     if folder:
         os.makedirs(folder, exist_ok=True)
@@ -39,7 +39,12 @@ def save_result_to_md(filepath: str, num: int, times: int, train_loss: float, te
         action = "w"
         content = "| 訓練編號 | 訓練次數 | train_loss | test_loss |\n"
         content += "|:---:"*4 + "|\n"
-    content += f"|{num}|{times}|{train_loss}|{text_loss}|\n"
+        content += f"|{num}|{times}|{train_loss}|{test_loss}|\n"
+    elif num == -1:
+        content += "| | | | |\n"
+        content += f"|average|{times}|{train_loss}|{test_loss}|\n"
+    else:
+        content += f"|{num}|{times}|{train_loss}|{test_loss}|\n"
 
     with open(filepath, action, encoding="utf-8") as file:
         file.write(content)

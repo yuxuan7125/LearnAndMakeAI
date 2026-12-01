@@ -28,6 +28,8 @@ def main():
         predict()
     if choice == 2:
         train_total = 100
+        result = []
+        md_filepath = "data/test.md"
         while train_total:
             train_total -= 1
             # 讀取資料 & 整理資料
@@ -82,10 +84,19 @@ def main():
                 if cur_times % 10000 == 0:
                     print(f"cur_times = {cur_times} , loss = {cur_loss}")
 
+            prediction = features @ parms
+            error = prediction - outputs
+            cur_loss = np.mean(error**2)
+
             print("\n訓練完成")
             save_train_result(parms, inputs_scale, degree)
+
+            # 儲存資料
             test_loss = get_loss(data[test_idx])
-            save_result_to_md("data/test.md", (100-train_total), cur_times, cur_loss, test_loss)
+            save_result_to_md(md_filepath, (100-train_total), cur_times, cur_loss, test_loss)
+            result.append([cur_times, cur_loss, test_loss])
+        result_np = np.mean(result, axis=0)
+        save_result_to_md(md_filepath, -1, result_np[0], result_np[1], result_np[2])
 
 
 if __name__ == "__main__":
