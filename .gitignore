@@ -3,4 +3,4 @@
 _pycache_/
 *.pyc
 *.npz
-!data/A/train_data.csv
+!data/B/train_data.csv
