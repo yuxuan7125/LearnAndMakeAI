@@ -3,25 +3,23 @@ import pandas as pd
 import os
 
 
-def make_train_data(filepath: str="train_data/train_data.csv", amount: int=30, rd_noise = 1) -> None:
-    if amount < 10:
-        raise ValueError("Amont請大於10\n")
-    
+def make_train_data(filepath: str="train_data/train_data.csv", amount: int=30, rd_noise = 0) -> None:
     data = []
 
-    for x in range(amount):
+    for z in range (1):
         for y in range(amount):
+            for x in range(amount):
 
-            rd = random.randint(1,3)
-            if rd!=1 :
-                continue
+                rd = random.randint(1,1)
+                if rd!=1 :
+                    continue
 
-            ans = x**3 + 3*x - 2*y**2 + y - 3
+                ans = x**3 + 3*x - 2*y**2 + y - 3
 
-            noise = random.randint(-rd_noise,rd_noise)
-            ans += noise
+                noise = random.randint(-rd_noise,rd_noise)
+                ans += noise
 
-            data.append([x,y,ans])
+                data.append([x,y,ans])
 
     folder = os.path.dirname(filepath)
     if folder:

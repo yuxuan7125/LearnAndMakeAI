@@ -27,18 +27,19 @@ def main():
     if choice == 1:
         predict()
     if choice == 2:
-        train_total = 100
+        train_total = 1
         result = []
-        md_filepath = "data/test.md"
+        md_filepath = "data/A/result.md"
         while train_total:
             train_total -= 1
             # 讀取資料 & 整理資料
-            train_data_filepath = "train_data/train_data.csv"
+            train_data_filepath = "data/A/train_data.csv"
             # train_data_filepath = str(input("訓練檔案(.csv)："))
             # if not os.path.exists(train_data_filepath):
             make_train_data(train_data_filepath)
             data = pd.read_csv(train_data_filepath, header=None).to_numpy(dtype=float)
 
+            random.seed(0)
             num_data = len(data)
             data_idx = [random.choices([0,1], weights=[20,80])[0] for i in range(num_data)]
             train_idx = []
@@ -48,6 +49,7 @@ def main():
                     train_idx.append(i)
                 else:
                     test_idx.append(i)
+            random.seed()
 
             pre_inputs = data[train_idx, :-1]
             inputs_scale = np.max(pre_inputs, axis=0)
@@ -93,8 +95,10 @@ def main():
 
             # 儲存資料
             test_loss = get_loss(data[test_idx])
-            save_result_to_md(md_filepath, (100-train_total), cur_times, cur_loss, test_loss)
-            result.append([cur_times, cur_loss, test_loss])
+            save_result_to_md(md_filepath, (1-train_total), cur_times, cur_loss, test_loss)
+            print(f"cur_times={cur_times}  cur_loss={cur_loss}  test_loss={test_loss}")
+            if cur_loss != np.inf:
+                result.append([cur_times, cur_loss, test_loss])
         result_np = np.mean(result, axis=0)
         save_result_to_md(md_filepath, -1, result_np[0], result_np[1], result_np[2])
 
