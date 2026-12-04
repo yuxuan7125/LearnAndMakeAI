@@ -10,7 +10,7 @@ def make_train_data(filepath: str, amount: int=30, rd_noise = 1) -> None:
         for y in range(amount):
             for x in range(amount):
 
-                rd = random.randint(1,1)
+                rd = random.randint(1,3)
                 if rd!=1 :
                     continue
 

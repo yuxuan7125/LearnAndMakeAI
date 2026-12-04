@@ -1,5 +1,5 @@
 import numpy as np
-from polynomial.core import load_train_result
+from .data import load_train_result
 
 
 def predict(filepath: str = "polynomial/train_result/model_weights.npz") -> None:
