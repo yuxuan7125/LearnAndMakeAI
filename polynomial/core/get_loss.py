@@ -1,5 +1,5 @@
 import numpy as np
-from polynomial.core import load_train_result
+from .data import load_train_result
 
 def get_loss(data: np.ndarray, filepath: str = "polynomial/train_result/model_weights.npz") -> float:
     inputs = data[:,:-1]
