@@ -30,11 +30,11 @@ def main():
         train_total = int(input("train_total = "))
         cur_total = 0
         result = []
-        md_filepath = "polynomial/experiment/test.md"
+        md_filepath = "neural_network/experiment/test.md"
         while cur_total < train_total:
             cur_total += 1
             # 讀取資料 & 整理資料
-            train_data_filepath = "polynomial/train_data.csv"
+            train_data_filepath = "neural_network/train_data.csv"
             # train_data_filepath = str(input("訓練檔案(.csv)："))
             # if not os.path.exists(train_data_filepath):
             make_train_data(train_data_filepath)
@@ -57,6 +57,20 @@ def main():
             num_inputs = len(inputs_scale)
 
             # 初始化資料
+            # 2x3x1
+            W1 = np.random.randn(2,3)
+            B1 = np.zeros(3)
+            W2 = np.random.randn(3,1)
+            B2 = np.zeros(1)
+
+            # 前向傳播
+            Z1 = inputs @ W1 + B1
+            H1 = np.maximum(0, Z1)
+            Y = H1 @ W2 + B2
+
+            # 計算loss
+            error = Y - outputs
+            loss = np.mean(error**2)
 
             
 
