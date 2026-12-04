@@ -3,7 +3,7 @@ import pandas as pd
 import os
 
 
-def make_train_data(filepath: str="train_data/train_data.csv", amount: int=30, rd_noise = 0) -> None:
+def make_train_data(filepath: str, amount: int=30, rd_noise = 1) -> None:
     data = []
 
     for z in range (1):

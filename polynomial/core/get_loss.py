@@ -1,7 +1,7 @@
 import numpy as np
-from core import load_train_result
+from polynomial.core import load_train_result
 
-def get_loss(data: np.ndarray, filepath: str = "train_result/model_weights.npz") -> float:
+def get_loss(data: np.ndarray, filepath: str = "polynomial/train_result/model_weights.npz") -> float:
     inputs = data[:,:-1]
     outputs = data[:,-1]
     parms, num_inputs, degree = load_train_result(filepath)

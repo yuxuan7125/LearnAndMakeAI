@@ -1,7 +1,7 @@
 import os
 import numpy as np
 
-def check_train_result(filepath: str = "train_result/model_weights.npz") -> bool:
+def check_train_result(filepath: str = "polynomial/train_result/model_weights.npz") -> bool:
     return os.path.exists(filepath)
 
 def save_train_result(parms: np.ndarray, scale_factor: np.ndarray, degree: list, filepath: str = "train_result/model_weights.npz") -> None:
@@ -18,7 +18,7 @@ def save_train_result(parms: np.ndarray, scale_factor: np.ndarray, degree: list,
     print(f"train result save at {filepath}\n")
 
 
-def load_train_result(filepath: str = "train_result/model_weights.npz", *, force: bool=False) -> tuple[np.ndarray, int, list]:
+def load_train_result(filepath: str = "polynomial/train_result/model_weights.npz", *, force: bool=False) -> tuple[np.ndarray, int, list]:
     if not os.path.exists(filepath):
         if not force:
             return np.array([]), 0, []

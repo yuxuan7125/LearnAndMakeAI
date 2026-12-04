@@ -1,8 +1,8 @@
 import numpy as np
-from core import load_train_result
+from polynomial.core import load_train_result
 
 
-def predict(filepath: str = "train_result/model_weights.npz") -> None:
+def predict(filepath: str = "polynomial/train_result/model_weights.npz") -> None:
     parms, num_inputs, degree = load_train_result()
     
     terms = []

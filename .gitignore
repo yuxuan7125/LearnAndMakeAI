@@ -3,4 +3,3 @@
 _pycache_/
 *.pyc
 *.npz
-!data/B/train_data.csv
