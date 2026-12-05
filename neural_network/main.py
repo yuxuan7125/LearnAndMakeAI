@@ -1,6 +1,6 @@
 import os
 import numpy as np
-from polynomial.core import *
+from neural_network.core import *
 import pandas as pd
 import random
 import sys
@@ -21,11 +21,12 @@ def ask() -> int:
             print("選擇錯誤\n")
 
 def main():
-    choice = ask() if check_train_result() else 2
+    choice = ask()
+    # choice = ask() if check_train_result() else 2
     if choice == 0:
         sys.exit("結束")
-    if choice == 1:
-        predict()
+    # if choice == 1:
+    #     predict()
     if choice == 2:
         train_total = int(input("train_total = "))
         cur_total = 0
@@ -53,7 +54,7 @@ def main():
             pre_inputs = data[train_idx, :-1]
             inputs_scale = np.max(pre_inputs, axis=0)
             inputs = pre_inputs / inputs_scale
-            outputs = data[train_idx, -1]
+            outputs = data[train_idx, -1].reshape(-1,1)
             num_inputs = len(inputs_scale)
 
             # 初始化資料
@@ -63,14 +64,39 @@ def main():
             W2 = np.random.randn(3,1)
             B2 = np.zeros(1)
 
-            # 前向傳播
-            Z1 = inputs @ W1 + B1
-            H1 = np.maximum(0, Z1)
-            Y = H1 @ W2 + B2
+            # 訓練迴圈
+            max_times = 1e6
+            cur_times = 0
+            while cur_times < max_times:
+                cur_times += 1
 
-            # 計算loss
-            error = Y - outputs
-            loss = np.mean(error**2)
+                # 前向傳播
+                Z1 = inputs @ W1 + B1
+                H1 = np.maximum(0, Z1)
+                Y = H1 @ W2 + B2
+
+                # 計算loss
+                error = Y - outputs
+                loss = np.mean(error**2)
+
+                # 計算梯度 (反向傳播)
+                dY = 1/len(outputs) * 2 * error
+                dW2 = H1.T @ dY
+                dB2 = np.sum(dY, axis=0)
+                dH1 = dY @ W2.T
+                dZ1 = dH1 * (Z1 > 0)
+                dW1 = inputs.T @ dZ1
+                dB1 = np.sum(dZ1, axis=0)
+
+                # 更新參數
+                learning_rate = 0.1
+                W2 -= learning_rate * dW2
+                B2 -= learning_rate * dB2
+                W1 -= learning_rate * dW1
+                B1 -= learning_rate * dB1
+
+                if cur_times % 10000 == 0:
+                    print(f"loss = {loss}")
 
             
 
