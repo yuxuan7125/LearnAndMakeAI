@@ -67,6 +67,7 @@ def main():
             # 訓練迴圈
             max_times = 1e6
             cur_times = 0
+            learning_rate = 0.0001
             while cur_times < max_times:
                 cur_times += 1
 
@@ -89,14 +90,25 @@ def main():
                 dB1 = np.sum(dZ1, axis=0)
 
                 # 更新參數
-                learning_rate = 0.1
                 W2 -= learning_rate * dW2
                 B2 -= learning_rate * dB2
                 W1 -= learning_rate * dW1
                 B1 -= learning_rate * dB1
 
-                if cur_times % 10000 == 0:
+                if cur_times % 1000 == 0:
                     print(f"loss = {loss}")
+                    print(f"有效神經元數 = {np.sum(np.any(H1 > 0, axis=0))}")
+
+            # predict
+            test_input = [0, 0]
+            test_input[0] = int(input("x1 = "))
+            test_input[1] = int(input("x2 = "))
+            test_input = np.array(test_input, dtype=float).reshape(-1,2)
+            test_input /= inputs_scale
+            Z1 = test_input @ W1 + B1
+            H1 = np.maximum(0, Z1)
+            Y = H1 @ W2 + B2
+            print(f"Y = {Y}")
 
             
 

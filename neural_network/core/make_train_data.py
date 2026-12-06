@@ -15,7 +15,7 @@ def make_train_data(filepath: str, amount: int=30, rd_noise = 1) -> None:
                     continue
 
                 if x > 0:
-                    ans = x**2 + y + 5
+                    ans = x + y + 5
                 else:
                     ans = 2*x + 3*y - 5
 
