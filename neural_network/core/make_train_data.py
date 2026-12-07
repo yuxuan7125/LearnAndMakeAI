@@ -17,7 +17,7 @@ def make_train_data(filepath: str, amount: int=30, rd_noise = 1) -> None:
                 if x > 0:
                     ans = x + y + 5
                 else:
-                    ans = 2*x + 3*y - 5
+                    ans = 2*x - 3*y - 5
 
                 noise = random.randint(-rd_noise,rd_noise)
                 ans += noise

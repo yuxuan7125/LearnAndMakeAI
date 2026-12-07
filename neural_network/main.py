@@ -59,45 +59,83 @@ def main():
 
             # 初始化資料
             # 2x3x1
-            W1 = np.random.randn(2,3)
-            B1 = np.zeros(3)
-            W2 = np.random.randn(3,1)
-            B2 = np.zeros(1)
+            # W1 = np.random.randn(2,3)
+            # B1 = np.zeros(3)
+            # W2 = np.random.randn(3,1)
+            # B2 = np.zeros(1)
+            act_fc = ["ReLU", "", ""]
+            size = [2,10,10,1]
+            W = []
+            B = []
+            for i in range(len(size)-1):
+                W.append(np.random.randn(size[i], size[i+1]))
+                B.append(np.zeros(size[i+1]))
 
             # 訓練迴圈
             max_times = 1e6
             cur_times = 0
             learning_rate = 0.0001
-            while cur_times < max_times:
+            cur_loss = 0.0
+            pre_loss = 0.0
+            delta_loss = 1.0
+            while delta_loss >= 1e-6 and cur_times < max_times:
                 cur_times += 1
 
                 # 前向傳播
-                Z1 = inputs @ W1 + B1
-                H1 = np.maximum(0, Z1)
-                Y = H1 @ W2 + B2
+                # Z1 = inputs @ W1 + B1
+                # H1 = np.maximum(0, Z1)
+                # Y = H1 @ W2 + B2
+                history = [inputs]
+                for i in range(len(W)):
+                    history.append(history[-1] @ W[i] +B[i])
+                    if act_fc[i] == "ReLU":
+                        history.append(np.maximum(0,history[-1]))
+                Y = history[-1]
+                history.pop()
 
                 # 計算loss
                 error = Y - outputs
-                loss = np.mean(error**2)
+                cur_loss = np.mean(error**2)
 
                 # 計算梯度 (反向傳播)
                 dY = 1/len(outputs) * 2 * error
-                dW2 = H1.T @ dY
-                dB2 = np.sum(dY, axis=0)
-                dH1 = dY @ W2.T
-                dZ1 = dH1 * (Z1 > 0)
-                dW1 = inputs.T @ dZ1
-                dB1 = np.sum(dZ1, axis=0)
+                # dW2 = H1.T @ dY
+                # dB2 = np.sum(dY, axis=0)
+                # dH1 = dY @ W2.T
+                # dZ1 = dH1 * (Z1 > 0)
+                # dW1 = inputs.T @ dZ1
+                # dB1 = np.sum(dZ1, axis=0)
+
+                d = dY
+                dW = [0.0] * len(W)
+                dB = [0.0] * len(B)
+                for i in range(len(W)-1, -1, -1):
+                    if act_fc[i] == "ReLU":
+                        d = d * (history[-1] > 0)
+                        history.pop()
+                        dW[i] = history[-1].T @ d
+                        history.pop()
+                        dB[i] = np.sum(d, axis=0)
+                    else:
+                        dW[i] = history[-1].T @ d
+                        history.pop()
+                        dB[i] = np.sum(d, axis=0)
+                    d = d @ W[i].T     
 
                 # 更新參數
-                W2 -= learning_rate * dW2
-                B2 -= learning_rate * dB2
-                W1 -= learning_rate * dW1
-                B1 -= learning_rate * dB1
+                # W2 -= learning_rate * dW2
+                # B2 -= learning_rate * dB2
+                # W1 -= learning_rate * dW1
+                # B1 -= learning_rate * dB1
+                for i in range(len(W)):
+                    W[i] -= learning_rate * dW[i]
+                    B[i] -= learning_rate * dB[i]
+
+                delta_loss = abs(cur_loss - pre_loss)
+                pre_loss = cur_loss
 
                 if cur_times % 1000 == 0:
-                    print(f"loss = {loss}")
-                    print(f"有效神經元數 = {np.sum(np.any(H1 > 0, axis=0))}")
+                    print(f"loss = {cur_loss}")
 
             # predict
             test_input = [0, 0]
@@ -105,9 +143,14 @@ def main():
             test_input[1] = int(input("x2 = "))
             test_input = np.array(test_input, dtype=float).reshape(-1,2)
             test_input /= inputs_scale
-            Z1 = test_input @ W1 + B1
-            H1 = np.maximum(0, Z1)
-            Y = H1 @ W2 + B2
+            # Z1 = test_input @ W1 + B1
+            # H1 = np.maximum(0, Z1)
+            # Y = H1 @ W2 + B2
+            Y = test_input
+            for i in range(len(W)):
+                Y = Y @ W[i] +B[i]
+                if act_fc[i] == "ReLU":
+                    Y = np.maximum(0, Y)
             print(f"Y = {Y}")
 
             
