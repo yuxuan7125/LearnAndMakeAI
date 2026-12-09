@@ -137,6 +137,9 @@ def main():
                     print(f"cur_times = {cur_times}, loss = {cur_loss}")
 
             save_train_result(W, B, act_fc, inputs_scale)
+            train_loss = get_loss(data[train_idx, :])
+            test_loss = get_loss(data[test_idx, :])
+            print(f"\nloss差值 = {abs(train_loss - test_loss)}")
             
 
 
