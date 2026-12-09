@@ -21,12 +21,11 @@ def ask() -> int:
             print("選擇錯誤\n")
 
 def main():
-    choice = ask()
-    # choice = ask() if check_train_result() else 2
+    choice = ask() if check_train_result() else 2
     if choice == 0:
         sys.exit("結束")
-    # if choice == 1:
-    #     predict()
+    if choice == 1:
+        predict()
     if choice == 2:
         train_total = int(input("train_total = "))
         cur_total = 0
@@ -63,8 +62,8 @@ def main():
             # B1 = np.zeros(3)
             # W2 = np.random.randn(3,1)
             # B2 = np.zeros(1)
-            act_fc = ["ReLU", "", ""]
-            size = [2,10,10,1]
+            act_fc = ["", "ReLU", "", ""]
+            size = [2,10,10,10,1]
             W = []
             B = []
             for i in range(len(size)-1):
@@ -135,24 +134,9 @@ def main():
                 pre_loss = cur_loss
 
                 if cur_times % 1000 == 0:
-                    print(f"loss = {cur_loss}")
+                    print(f"cur_times = {cur_times}, loss = {cur_loss}")
 
-            # predict
-            test_input = [0, 0]
-            test_input[0] = int(input("x1 = "))
-            test_input[1] = int(input("x2 = "))
-            test_input = np.array(test_input, dtype=float).reshape(-1,2)
-            test_input /= inputs_scale
-            # Z1 = test_input @ W1 + B1
-            # H1 = np.maximum(0, Z1)
-            # Y = H1 @ W2 + B2
-            Y = test_input
-            for i in range(len(W)):
-                Y = Y @ W[i] +B[i]
-                if act_fc[i] == "ReLU":
-                    Y = np.maximum(0, Y)
-            print(f"Y = {Y}")
-
+            save_train_result(W, B, act_fc, inputs_scale)
             
 
 
