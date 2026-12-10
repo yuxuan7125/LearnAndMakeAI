@@ -54,7 +54,6 @@ def main():
             inputs_scale = np.max(pre_inputs, axis=0)
             inputs = pre_inputs / inputs_scale
             outputs = data[train_idx, -1].reshape(-1,1)
-            num_inputs = len(inputs_scale)
 
             # 初始化資料
             # 2x3x1
@@ -62,7 +61,7 @@ def main():
             # B1 = np.zeros(3)
             # W2 = np.random.randn(3,1)
             # B2 = np.zeros(1)
-            act_fc = ["", "ReLU", "", ""]
+            act_fc = ["ReLU", "ReLU", "ReLU", ""]
             size = [2,10,10,10,1]
             W = []
             B = []

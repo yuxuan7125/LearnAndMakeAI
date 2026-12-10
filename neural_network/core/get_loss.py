@@ -5,7 +5,7 @@ def get_loss(data: np.ndarray, filepath: str = "neural_network/train_result/mode
     result = load_train_result(filepath)
     W, B, act_fc, inputs_scale = result.values()
 
-    inputs = data[:, :-1]
+    inputs = data[:, :-1].copy()
     inputs /= inputs_scale
     outputs = data[:, -1].reshape(-1,1)
 
