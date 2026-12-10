@@ -125,15 +125,17 @@ def main():
                 # B2 -= learning_rate * dB2
                 # W1 -= learning_rate * dW1
                 # B1 -= learning_rate * dB1
+                work_neural = 0
                 for i in range(len(W)):
                     W[i] -= learning_rate * dW[i]
                     B[i] -= learning_rate * dB[i]
+                    work_neural += np.sum(np.any(dW[i] > 0, axis=0))
 
                 delta_loss = abs(cur_loss - pre_loss)
                 pre_loss = cur_loss
 
                 if cur_times % 1000 == 0:
-                    print(f"cur_times = {cur_times}, loss = {cur_loss}")
+                    print(f"cur_times = {cur_times}, loss = {cur_loss}, work_neural = {work_neural}")
 
             save_train_result(W, B, act_fc, inputs_scale)
             train_loss = get_loss(data[train_idx, :])
