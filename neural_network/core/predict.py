@@ -8,7 +8,7 @@ def predict(filepath: str = "neural_network/train_result/model_weights.pkl") -> 
     num_inputs = len(inputs_scale)
     
     # predict
-    test_input = [] * num_inputs
+    test_input = [0.0] * num_inputs
     for i in range(num_inputs):
         test_input[i] = int(input(f"x{i+1} = "))
     test_input = np.array(test_input, dtype=float).reshape(-1,num_inputs)

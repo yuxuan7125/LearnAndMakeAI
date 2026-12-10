@@ -51,7 +51,8 @@ def main():
                     test_idx.append(i)
 
             pre_inputs = data[train_idx, :-1]
-            inputs_scale = np.max(pre_inputs, axis=0)
+            inputs_scale = np.max(np.abs(pre_inputs), axis=0)
+            inputs_scale[inputs_scale == 0] =1
             inputs = pre_inputs / inputs_scale
             outputs = data[train_idx, -1].reshape(-1,1)
 
@@ -129,7 +130,7 @@ def main():
                 for i in range(len(W)):
                     W[i] -= learning_rate * dW[i]
                     B[i] -= learning_rate * dB[i]
-                    work_neural += np.sum(np.any(dW[i] > 0, axis=0))
+                    work_neural += np.sum(np.any(dW[i] != 0, axis=0))
 
                 delta_loss = abs(cur_loss - pre_loss)
                 pre_loss = cur_loss
