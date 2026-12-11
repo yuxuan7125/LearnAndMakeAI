@@ -1,6 +1,6 @@
 import os
 import numpy as np
-from neural_network.core import *
+from core import *
 import pandas as pd
 import random
 import sys

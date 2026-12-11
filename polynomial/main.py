@@ -1,6 +1,6 @@
 import os
 import numpy as np
-from polynomial.core import *
+from core import *
 import pandas as pd
 import random
 import sys
