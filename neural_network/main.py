@@ -62,7 +62,7 @@ def main():
             # B1 = np.zeros(3)
             # W2 = np.random.randn(3,1)
             # B2 = np.zeros(1)
-            act_fc = ["ReLU", "ReLU", "ReLU", ""]
+            act_fc = ["ReLU", "ReLU", "reverse_ReLU", ""]
             size = [2,10,10,10,1]
             W = []
             B = []
@@ -89,6 +89,8 @@ def main():
                     history.append(history[-1] @ W[i] +B[i])
                     if act_fc[i] == "ReLU":
                         history.append(np.maximum(0,history[-1]))
+                    if act_fc[i] == "reverse_ReLU":
+                        history.append(np.minimum(0,history[-1]))
                 Y = history[-1]
                 history.pop()
 
@@ -111,6 +113,12 @@ def main():
                 for i in range(len(W)-1, -1, -1):
                     if act_fc[i] == "ReLU":
                         d = d * (history[-1] > 0)
+                        history.pop()
+                        dW[i] = history[-1].T @ d
+                        history.pop()
+                        dB[i] = np.sum(d, axis=0)
+                    elif act_fc[i] == "reverse_ReLU":
+                        d = d * (history[-1] < 0)
                         history.pop()
                         dW[i] = history[-1].T @ d
                         history.pop()

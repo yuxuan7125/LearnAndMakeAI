@@ -18,4 +18,6 @@ def predict(filepath: str = "neural_network/train_result/model_weights.pkl") -> 
         Y = Y @ W[i] +B[i]
         if act_fc[i] == "ReLU":
             Y = np.maximum(0, Y)
+        if act_fc[i] == "reverse_ReLU":
+            Y = np.minimum(0, Y)
     print(f"Y = {Y}")

@@ -14,6 +14,8 @@ def get_loss(data: np.ndarray, filepath: str = "neural_network/train_result/mode
         Y = Y @ W[i] +B[i]
         if act_fc[i] == "ReLU":
             Y = np.maximum(0, Y)
+        if act_fc[i] == "reverse_ReLU":
+            Y = np.minimum(0, Y)
 
     error = Y - outputs
     loss = np.mean(error**2)
