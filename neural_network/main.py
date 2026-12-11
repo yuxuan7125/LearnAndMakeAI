@@ -141,7 +141,14 @@ def main():
             save_train_result(W, B, act_fc, inputs_scale)
             train_loss = get_loss(data[train_idx, :])
             test_loss = get_loss(data[test_idx, :])
-            print(f"\nloss差值 = {abs(train_loss - test_loss)}")
+            print(f"\nloss差值 = {abs(train_loss - test_loss)}\n")
+
+            save_result_to_md(md_filepath, cur_total, cur_times, train_loss, test_loss)
+            if cur_loss != np.inf:
+                result.append([cur_times, cur_loss, test_loss])
+        result_np = np.mean(result, axis=0)
+        save_result_to_md(md_filepath, -1, result_np[0], result_np[1], result_np[2])
+            
             
 
 
