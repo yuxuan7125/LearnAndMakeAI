@@ -87,10 +87,7 @@ def main():
                 history = [inputs]
                 for i in range(len(W)):
                     history.append(history[-1] @ W[i] +B[i])
-                    if act_fc[i] == "ReLU":
-                        history.append(np.maximum(0,history[-1]))
-                    if act_fc[i] == "reverse_ReLU":
-                        history.append(np.minimum(0,history[-1]))
+                    history.append(forward(act_fc[i], history[-1]))
                 Y = history[-1]
                 history.pop()
 
@@ -111,22 +108,12 @@ def main():
                 dW = [0.0] * len(W)
                 dB = [0.0] * len(B)
                 for i in range(len(W)-1, -1, -1):
-                    if act_fc[i] == "ReLU":
-                        d = d * (history[-1] > 0)
-                        history.pop()
-                        dW[i] = history[-1].T @ d
-                        history.pop()
-                        dB[i] = np.sum(d, axis=0)
-                    elif act_fc[i] == "reverse_ReLU":
-                        d = d * (history[-1] < 0)
-                        history.pop()
-                        dW[i] = history[-1].T @ d
-                        history.pop()
-                        dB[i] = np.sum(d, axis=0)
-                    else:
-                        dW[i] = history[-1].T @ d
-                        history.pop()
-                        dB[i] = np.sum(d, axis=0)
+                    d = backward(act_fc[i], d, history[-1])
+                    history.pop()
+                    
+                    dW[i] = history[-1].T @ d
+                    history.pop()
+                    dB[i] = np.sum(d, axis=0)
                     d = d @ W[i].T     
 
                 # 更新參數

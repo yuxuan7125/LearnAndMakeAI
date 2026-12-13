@@ -1,5 +1,6 @@
 import numpy as np
 from .data import load_train_result
+from .activation_function import forward
 
 
 def predict(filepath: str = "neural_network/train_result/model_weights.pkl") -> None:
@@ -16,8 +17,5 @@ def predict(filepath: str = "neural_network/train_result/model_weights.pkl") -> 
     Y = test_input
     for i in range(len(W)):
         Y = Y @ W[i] +B[i]
-        if act_fc[i] == "ReLU":
-            Y = np.maximum(0, Y)
-        if act_fc[i] == "reverse_ReLU":
-            Y = np.minimum(0, Y)
+        Y = forward(act_fc[i], Y)
     print(f"Y = {Y}")
