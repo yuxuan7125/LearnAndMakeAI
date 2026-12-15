@@ -30,11 +30,11 @@ def main():
         train_total = int(input("train_total = "))
         cur_total = 0
         result = []
-        md_filepath = "neural_network/experiment/test.md"
+        md_filepath = "./experiment/test.md"
         while cur_total < train_total:
             cur_total += 1
             # 讀取資料 & 整理資料
-            train_data_filepath = "neural_network/train_data.csv"
+            train_data_filepath = "./train_data.csv"
             # train_data_filepath = str(input("訓練檔案(.csv)："))
             # if not os.path.exists(train_data_filepath):
             make_train_data(train_data_filepath)

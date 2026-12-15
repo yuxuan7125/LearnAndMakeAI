@@ -3,7 +3,7 @@ from .data import load_train_result
 from .activation_function import forward
 
 
-def predict(filepath: str = "neural_network/train_result/model_weights.pkl") -> None:
+def predict(filepath: str = "./train_result/model_weights.pkl") -> None:
     result = load_train_result(filepath)
     W, B, act_fc, inputs_scale = result.values()
     num_inputs = len(inputs_scale)
