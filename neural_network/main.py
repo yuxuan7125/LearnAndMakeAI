@@ -77,7 +77,7 @@ def main():
             cur_loss = 0.0
             pre_loss = 0.0
             delta_loss = 1.0
-            while delta_loss >= 1e-6 and cur_times < max_times:
+            while delta_loss >= 1e-2 and cur_times < max_times:
                 cur_times += 1
 
                 # 前向傳播
@@ -127,10 +127,10 @@ def main():
                     B[i] -= learning_rate * dB[i]
                     work_neural += np.sum(np.any(dW[i] != 0, axis=0))
 
-                delta_loss = abs(cur_loss - pre_loss)
-                pre_loss = cur_loss
 
                 if cur_times % 1000 == 0:
+                    delta_loss = abs(cur_loss - pre_loss)
+                    pre_loss = cur_loss
                     print(f"cur_times = {cur_times}, loss = {cur_loss}, work_neural = {work_neural}")
 
             save_train_result(W, B, act_fc, inputs_scale)
