@@ -62,7 +62,7 @@ def main():
             # B1 = np.zeros(3)
             # W2 = np.random.randn(3,1)
             # B2 = np.zeros(1)
-            act_fc = ["Leaky_ReLU", "Leaky_ReLU", "Leaky_ReLU", ""]
+            act_fc = ["reverse_ReLU", "reverse_ReLU", "reverse_ReLU", ""]
             size = [2,10,10,10,1]
             W = []
             B = []
