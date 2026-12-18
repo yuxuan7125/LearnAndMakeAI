@@ -4,7 +4,7 @@ import numpy as np
 def forward(act_fc: str, Y: np.ndarray) -> np.ndarray:
     if act_fc == "ReLU":
         return np.maximum(0, Y)
-    if act_fc == "ReLU":
+    if act_fc == "reverse_ReLU":
         return np.minimum(0, Y)
     elif act_fc == "Leaky_ReLU":
         return np.maximum(0.01 * Y, Y)
